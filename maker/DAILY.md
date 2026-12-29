@@ -1,0 +1,34 @@
+# Daily "Aaj Ke Shubh Vichar" Reel
+
+Owner approved (29 Dec 2026) one automatic Reel a day on Instagram `manojkr61mu`.
+DATE = today's date in Asia/Kolkata (`TZ=Asia/Kolkata date +%F`).
+Instagram account id: 17841405915036511 (API base https://graph.facebook.com).
+
+1. **Already posted?** GET `/17841405915036511/media?fields=id,caption,timestamp,permalink&limit=5`
+   with Zapier (Instagram for Business, "make API GET request"). If an item whose caption
+   starts with "🌅 आज के शुभ विचार" has a timestamp on DATE (IST), stop: nothing to do.
+2. **Thoughts.** If `days/DATE.json` is missing, write it in the same format as the other files:
+   6 screens; first `["आज के","शुभ विचार"]`, last `["आपका दिन","शुभ हो"]`, and four thoughts
+   of exactly 4 short lines each (lines 1-2 the idea, lines 3-4 the turn; about 9-14 words a thought).
+   - Original, simple, correct Hindi. Never quote or adapt a known author, song, film or scripture, and name no one.
+   - Read every earlier file in `days/`; do not repeat a thought or its main image.
+   - Warm and universal: no politics, religion, caste, health claims, money promises or news.
+   - Caption: same shape as earlier ones: title line, best line of the day with one emoji,
+     a short question, the same four hashtags.
+3. **Video.** `bash maker/make.sh DATE` (about 3 minutes). If it reports a line too wide or speech
+   too long, shorten that thought and run again. Look at `maker/preview.jpg`: text must be
+   complete and readable.
+4. **Upload.** Delete files in `videos/` other than the newest 3, commit, `git push origin main`.
+   Check that https://raw.githubusercontent.com/manojkr61mu/shubh-vichar/main/videos/DATE.mp4 answers 200.
+5. **Post, in two steps** (the Zapier "Publish Video" action times out, do not use it):
+   - POST `/17841405915036511/media` with JSON body `media_type` REELS, `video_url`, `caption`,
+     `share_to_feed` true, `thumb_offset` 500. This returns a container id and publishes nothing.
+   - GET `/CONTAINER?fields=status_code,status` every 60 s, up to 15 minutes, until FINISHED.
+   - Repeat the check of step 1, then POST `/17841405915036511/media_publish` with
+     `{"creation_id":"CONTAINER"}` ONCE. If that call errors or times out, do step 1 before
+     anything else; never publish a second time blindly.
+6. **Verify** with step 1 and report the permalink in one short Hinglish message.
+
+If something is missing (Zapier, GitHub access, an expired Facebook login), post nothing and say
+plainly in Hinglish what the owner must do. Never post anything other than this one Reel, and never
+change, delete or comment on other posts.

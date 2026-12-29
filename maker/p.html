@@ -1,0 +1,56 @@
+<style>
+@font-face{font-family:T;src:url(node_modules/@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-devanagari-400-normal.woff2)}
+@font-face{font-family:R;src:url(node_modules/@fontsource/rozha-one/files/rozha-one-devanagari-400-normal.woff2)}
+body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src=day.js></script><script src=t.js></script><script>
+const W=1080,H=1920,DUR=40,c=document.getElementById('c'),x=c.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const K=(cols,p)=>{p=cl(p)*(cols.length-1);let i=Math.min(cols.length-2,p|0),f=p-i,a=hx(cols[i]),b=hx(cols[i+1]);return a.map((v,j)=>Math.round(mix(v,b[j],f)))};
+const rgb=(a,o=1)=>`rgba(${a},${o})`;
+const HZ=1330;
+function ridge(base,amp,seed,col){x.beginPath();x.moveTo(0,HZ+4);for(let i=0;i<=W;i+=6){let u=i/W;
+ let y=base-amp*(.5*Math.sin(u*5.1+seed)+.3*Math.sin(u*11.3+seed*2.3)+.13*Math.sin(u*27+seed*4.1)+.05*Math.sin(u*61+seed));x.lineTo(i,y)}x.lineTo(W,HZ+4);x.fill()}
+function petal(a,len,w,c1,c2){x.save();x.rotate(a);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-w,-len*.35,-w*.85,-len*.75,0,-len);x.bezierCurveTo(w*.85,-len*.75,w,-len*.35,0,0);
+ let g=x.createLinearGradient(0,0,0,-len);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fill();x.restore()}
+function pad(px,py,r,col,edge){x.save();x.translate(px,py);x.scale(1,.27);x.beginPath();x.moveTo(0,0);x.arc(0,0,r,-1.15,Math.PI*2-1.5);x.closePath();x.fillStyle=col;x.fill();x.lineWidth=4;x.strokeStyle=edge;x.stroke();
+ x.globalAlpha=.35;x.lineWidth=3;for(let a=-.8;a<4.6;a+=.6){x.beginPath();x.moveTo(0,0);x.lineTo(r*.88*Math.cos(a),r*.88*Math.sin(a));x.stroke()}x.restore()}
+function lotus(px,py,s,o,L){x.save();x.translate(px,py);x.scale(s,s);
+ const d=f=>rgb(K(['#5a3a66','#c9688c',f],L)),e=f=>rgb(K(['#8a5a8c','#eea0b4',f],L));
+ for(let k of [-3,-2,-1,1,2,3].sort((a,b)=>Math.abs(b)-Math.abs(a)))petal(k*mix(.07,.4,o),mix(158-Math.abs(k)*20,175-Math.abs(k)*7,o),mix(34,38,o),d('#dd7f9f'),e('#ffc9d4'));
+ for(let k of [-2.5,2.5,-1.5,1.5,-.5,.5])petal(k*mix(.06,.37,o),mix(160-Math.abs(k)*20,138-Math.abs(k)*5,o),mix(36,37,o),d('#eb9db4'),e('#ffe0e4'));
+ if(o>.35){x.globalAlpha=cl((o-.35)*3);x.fillStyle=rgb(K(['#a9763f','#e8b04a','#f6c955'],L));x.beginPath();x.ellipse(0,-34,24,17,0,0,7);x.fill();x.globalAlpha=1}
+ for(let k of [-1.7,1.7,-.85,.85,0])petal(k*mix(.12,.62,o),mix(150-Math.abs(k)*24,92,o),mix(40,34,o),d('#f3b3c4'),e('#fff0ee'));
+ x.restore()}
+const S=[[-1.2,4.6],[5.2,12.2],[12.8,19.75],[20.2,27],[27.6,34.2],[34.9,99]].map(([a,b],i)=>({a,b,title:i==0||i==5,l:DAY[i]}));
+function text(t){for(const s of S){if(t<s.a||t>s.b+.6)continue;const out=1-ss((t-s.b)/.55);
+ const fs=s.title?176:98,lh=s.title?215:142;x.font=`${fs}px ${s.title?'R':'T'}`;x.textBaseline='alphabetic';x.textAlign='left';
+ let y=(s.title?560:430)+(s.title?0:0),n=0,sp=x.measureText(' ').width;
+ s.l.forEach((ln,i)=>{const ws=ln.split(' '),m=ws.map(w=>x.measureText(w).width),tot=m.reduce((a,b)=>a+b)+sp*(ws.length-1);let px=(W-tot)/2,yy=y+i*lh+(i>1?46:0);
+  ws.forEach((w,j)=>{const st=TT[S.indexOf(s)][n],k=ss((t-st)/.45);n++;x.globalAlpha=k*out;x.fillStyle=(i>1||s.title&&i==1)?'#ffe3a3':'#fffaf0';
+   x.shadowColor='rgba(15,25,55,.45)';x.shadowBlur=22;x.fillText(w,px,yy+(1-k)*22);px+=m[j]+sp});});
+ x.globalAlpha=1;x.shadowBlur=0}}
+function draw(t){const p=t/DUR,L=ss(p*1.12);
+ let g=x.createLinearGradient(0,0,0,HZ);g.addColorStop(0,rgb(K(['#11163a','#2a3f7c','#1d5f97'],L)));g.addColorStop(.55,rgb(K(['#33305f','#7c5f8f','#3f86ad'],L)));g.addColorStop(.8,rgb(K(['#744a70','#dd8a78','#a9cdc6'],L)));g.addColorStop(1,rgb(K(['#c9746a','#ffc27c','#ffeab8'],L)));
+ x.fillStyle=g;x.fillRect(0,0,W,HZ);
+ let so=1-ss(p*2.6);if(so>0)for(let i=0;i<70;i++){let a=(i*617.3)%W,b=(i*i*37.7+i*211)%820;x.fillStyle=`rgba(255,250,235,${so*(.35+.35*Math.sin(t*1.7+i*2.1))})`;x.beginPath();x.arc(a,b,1.2+(i%4)*.55,0,7);x.fill()}
+ const sx=540,sy=mix(1350,1085,ss(p*1.05)),sc=K(['#ff9a62','#ffc468','#fff3c9'],L);
+ g=x.createRadialGradient(sx,sy,0,sx,sy,640);g.addColorStop(0,rgb(sc,.75));g.addColorStop(.25,rgb(sc,.32));g.addColorStop(1,rgb(sc,0));x.fillStyle=g;x.fillRect(0,400,W,HZ-400);
+ x.fillStyle=rgb(K(['#ffb27a','#ffe09a','#fffbe8'],L));x.beginPath();x.arc(sx,sy,82,0,7);x.fill();
+ // birds
+ for(let i=0;i<6;i++){let bt=t-7-i*.35,bx=-120+bt*46-Math.abs(i-2)*38,by=1110-bt*3+[0,-26,-52,-24,6,34][i];if(bx>-60&&bx<W+60){let f=Math.sin(t*6.2+i*.9)*13,w=25;x.strokeStyle='rgba(38,34,70,.8)';x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(bx-w,by-f);x.quadraticCurveTo(bx-9,by-9,bx,by);x.quadraticCurveTo(bx+9,by-9,bx+w,by-f);x.stroke()}}
+ x.fillStyle=rgb(K(['#5e4468','#b87a86','#8fb9bd'],L));ridge(1215,95,1.2);
+ x.fillStyle=rgb(K(['#433558','#84607f','#5b979e'],L));ridge(1265,75,3.9);
+ x.fillStyle=rgb(K(['#2a2647','#4f4869','#2f7274'],L));ridge(1308,38,7.4);
+ // water
+ g=x.createLinearGradient(0,HZ,0,H);g.addColorStop(0,rgb(K(['#a9626a','#f0ae80','#d5e6cf'],L)));g.addColorStop(.3,rgb(K(['#55406b','#96708f','#6fb0b8'],L)));g.addColorStop(1,rgb(K(['#14173a','#2b3b6b','#17597a'],L)));x.fillStyle=g;x.fillRect(0,HZ,W,H-HZ);
+ for(let i=0;i<46;i++){let u=i/45,y=HZ+6+u*u*520,w=(60+u*190)*(.55+.45*Math.sin(t*1.5+i*1.9))*(.6+.4*Math.sin(i*7.7)),ox=Math.sin(t*.9+i*2.7)*(8+u*36);x.fillStyle=rgb(sc,(.75-.6*u)*cl(p*6+.25));x.beginPath();x.ellipse(sx+ox,y,Math.max(4,Math.abs(w)),2+u*5,0,0,7);x.fill()}
+ const pc=rgb(K(['#1d2f45','#3a5f62','#2c7d5f'],L)),pe=rgb(K(['#35506a','#6f9084','#6fb98a'],L)),b=i=>Math.sin(t*.8+i*1.9)*5;
+ pad(120,1560+b(4),105,pc,pe);pad(905,1535+b(5),85,pc,pe);
+ lotus(900,1535+b(5),.72,ss((t-9)/20),L);
+ pad(330,1780+b(1),190,pc,pe);pad(760,1840+b(2),235,pc,pe);pad(40,1850+b(3),170,pc,pe);
+ lotus(300,1775+b(1),1.3,ss((t-3)/19),L);lotus(775,1838+b(2),1.65,ss((t-6)/22),L);
+ text(t);
+ let fo=ss((t-DUR+1)/.95);if(fo>0){x.fillStyle=`rgba(12,14,36,${fo})`;x.fillRect(0,0,W,H)}
+}
+window.ready=Promise.all([document.fonts.load('90px T','आ'),document.fonts.load('90px R','आ')]).then(r=>r.map(f=>f.length));
+</script>

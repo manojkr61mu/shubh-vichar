@@ -1,0 +1,10 @@
+maker/node_modules/
+maker/mdl_*/
+maker/*.wav
+maker/*.mp4
+maker/*.jpg
+maker/day.js*
+maker/t.js
+maker/timing.txt
+package*.json
+__pycache__/
