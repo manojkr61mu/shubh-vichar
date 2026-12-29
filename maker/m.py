@@ -16,11 +16,14 @@ def flute(f,d,f0=None):
     e=np.minimum(1,t/.13)*np.minimum(1,(d-t)/.3)
     n=sosfilt(butter(2,[f*.9,min(f*2.6,9000)],'band',fs=sr,output='sos'),rng.normal(size=len(t)))
     return e*(np.sin(ph)+.28*np.sin(2*ph)+.09*np.sin(3*ph)+.05*n)
-S=146.83
+import os
+sc=int(open('scene.txt').read()) if os.path.exists('scene.txt') else 0
+S=146.83*[1,1.122,.891,.944,1.06,1.122,.944][sc]
 r={'P':.75,'s':1,'r':9/8,'g':5/4,'p':1.5,'d':5/3,'S':2,'R':9/4,'G':5/2}
+th={2:6/5,3:6/5,4:4/3,6:4/3}.get(sc,5/4);r['g']=th;r['G']=2*th
 for i in range(0,48): # tanpura
     t=i*.8;add(pluck(S*[.75,1,1,.5][i%4],4.5,.75,.45),t,.05,[.35,.6,.45,.5][i%4])
-arp='s p S G R S d p g p d S R S d p'.split()
+A='s p S G R S d p g p d S R S d p'.split();arp=A[sc*2%16:]+A[:sc*2%16]
 for i in range(88): # santoor
     t=2.2+i*.4
     if t<36.5 and not(i%8 in(3,7)):add(pluck(S*2*r[arp[i%16]],2.2,1.5,1.5),t+rng.normal()*.008,.055*(1.25 if i%4==0 else .85),.68)

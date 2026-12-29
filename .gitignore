@@ -8,3 +8,4 @@ maker/t.js
 maker/timing.txt
 package*.json
 __pycache__/
+maker/scene.txt

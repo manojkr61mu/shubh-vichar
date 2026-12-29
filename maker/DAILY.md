@@ -15,6 +15,8 @@ Instagram account id: 17841405915036511 (API base https://graph.facebook.com).
    - Warm and universal: no politics, religion, caste, health claims, money promises or news.
    - Caption: same shape as earlier ones: title line, best line of the day with one emoji,
      a short question, the same four hashtags.
+   - The background changes by itself each day in a 7-day cycle (lotus lake, mustard field, mountains, diyas,
+     rain and rainbow, growing tree, sea), and so does the music. Do not set `scene` unless the owner asks.
 3. **Video.** `bash maker/make.sh DATE` (about 3 minutes). If it reports a line too wide or speech
    too long, shorten that thought and run again. Look at `maker/preview.jpg`: text must be
    complete and readable.

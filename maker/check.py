@@ -6,6 +6,11 @@ assert D['caption'].strip()
 from playwright.sync_api import sync_playwright
 json.dump(V,open('day.json','w'),ensure_ascii=False)
 open('day.js','w').write('const DAY='+json.dumps(V,ensure_ascii=False))
+import datetime,os
+day=os.path.basename(sys.argv[1])[:10]
+scene=D.get('scene',(datetime.date.fromisoformat(day)-datetime.date(2026,12,29)).days%7)
+open('day.js','a').write(f';const SCENE={scene};')
+open('scene.txt','w').write(str(scene))
 open('t.js','w').write('const TT=[]')
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page();import os
