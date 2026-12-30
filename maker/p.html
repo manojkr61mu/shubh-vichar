@@ -1,8 +1,10 @@
 <style>
 @font-face{font-family:T;src:url(node_modules/@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-devanagari-400-normal.woff2)}
 @font-face{font-family:R;src:url(node_modules/@fontsource/rozha-one/files/rozha-one-devanagari-400-normal.woff2)}
+@font-face{font-family:R;src:url(node_modules/@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2);unicode-range:U+21-7E}
+@font-face{font-family:T;src:url(node_modules/@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-latin-400-normal.woff2);unicode-range:U+21-7E}
 body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script src=day.js></script><script src=t.js></script><script>
-const W=1080,H=1920,DUR=40,c=document.getElementById('c'),x=c.getContext('2d');
+const W=1080,H=1920,DUR=typeof OWN=='undefined'?40:OWN.dur,c=document.getElementById('c'),x=c.getContext('2d');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
 const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const K=(cols,p)=>{p=cl(p)*(cols.length-1);let i=Math.min(cols.length-2,p|0),f=p-i,a=hx(cols[i]),b=hx(cols[i+1]);return a.map((v,j)=>Math.round(mix(v,b[j],f)))};
@@ -21,9 +23,9 @@ function lotus(px,py,s,o,L){x.save();x.translate(px,py);x.scale(s,s);
  if(o>.35){x.globalAlpha=cl((o-.35)*3);x.fillStyle=rgb(K(['#a9763f','#e8b04a','#f6c955'],L));x.beginPath();x.ellipse(0,-34,24,17,0,0,7);x.fill();x.globalAlpha=1}
  for(let k of [-1.7,1.7,-.85,.85,0])petal(k*mix(.12,.62,o),mix(150-Math.abs(k)*24,92,o),mix(40,34,o),d('#f3b3c4'),e('#fff0ee'));
  x.restore()}
-const S=[[-1.2,4.6],[5.2,12.2],[12.8,19.75],[20.2,27],[27.6,34.2],[34.9,99]].map(([a,b],i)=>({a,b,title:i==0||i==5,l:DAY[i]}));
+const S=typeof OWN!='undefined'?OWN.S:[[-1.2,4.6],[5.2,12.2],[12.8,19.75],[20.2,27],[27.6,34.2],[34.9,99]].map(([a,b],i)=>({a,b,title:i==0||i==5,l:DAY[i]}));
 function text(t){for(const s of S){if(t<s.a||t>s.b+.6)continue;const out=1-ss((t-s.b)/.55);
- const fs=s.title?176:98,lh=s.title?215:142;x.font=`${fs}px ${s.title?'R':'T'}`;x.textBaseline='alphabetic';x.textAlign='left';
+ let fs=s.title?176:98,lh=s.title?215:142;const F=()=>x.font=`${fs}px ${s.title?'R':'T'}`;F();while(Math.max(...s.l.map(l=>x.measureText(l).width))>930){fs-=4;F()}x.textBaseline='alphabetic';x.textAlign='left';
  let y=(s.title?560:430)+(s.title?0:0),n=0,sp=x.measureText(' ').width;
  s.l.forEach((ln,i)=>{const ws=ln.split(' '),m=ws.map(w=>x.measureText(w).width),tot=m.reduce((a,b)=>a+b)+sp*(ws.length-1);let px=(W-tot)/2,yy=y+i*lh+(i>1?46:0);
   ws.forEach((w,j)=>{const st=TT[S.indexOf(s)][n],k=ss((t-st)/.45);n++;x.globalAlpha=k*out;x.fillStyle=(i>1||s.title&&i==1)?'#ffe3a3':'#fffaf0';
@@ -51,9 +53,9 @@ function kamal(t,p,L){
  pad(330,1780+b(1),190,pc,pe);pad(760,1840+b(2),235,pc,pe);pad(40,1850+b(3),170,pc,pe);
  lotus(300,1775+b(1),1.3,ss((t-3)/19),L);lotus(775,1838+b(2),1.65,ss((t-6)/22),L);
 }
-function finish(t){text(t);
+function finish(t){if(typeof FX!='undefined'&&FX)patakhe(t);text(t);
  let fo=ss((t-DUR+1)/.95);if(fo>0){x.fillStyle=`rgba(12,14,36,${fo})`;x.fillRect(0,0,W,H)}
 }
 </script><script src=scenes.js></script><script>
-window.ready=Promise.all([document.fonts.load('90px T','आ'),document.fonts.load('90px R','आ')]).then(r=>r.map(f=>f.length));
+window.ready=Promise.all([document.fonts.load('90px T','आ'),document.fonts.load('90px R','आ'),document.fonts.load('90px R','2'),document.fonts.load('90px T','2')]).then(r=>r.map(f=>f.length));
 </script>

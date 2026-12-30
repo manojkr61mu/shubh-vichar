@@ -17,10 +17,12 @@ Instagram account id: 17841405915036511 (API base https://graph.facebook.com).
      a short question, the same four hashtags.
    - The background changes by itself each day in a 7-day cycle (lotus lake, mustard field, mountains, diyas,
      rain and rainbow, growing tree, sea), and so does the music. Do not set `scene` unless the owner asks.
-3. **Video.** `bash maker/make.sh DATE` (about 3 minutes). If it reports a line too wide or speech
+3. **Video.** If `videos/DATE.mp4` is already in the repository, the owner recorded it in his own voice:
+   use it exactly as it is, never remake or replace it, and go to step 5. Otherwise run
+   `bash maker/make.sh DATE` (about 3 minutes). If it reports a line too wide or speech
    too long, shorten that thought and run again. Look at `maker/preview.jpg`: text must be
    complete and readable.
-4. **Upload.** Delete files in `videos/` other than the newest 3, commit, `git push origin main`.
+4. **Upload.** Delete files in `videos/` dated more than 3 days before DATE (never later dates), commit, `git push origin main`.
    Check that https://raw.githubusercontent.com/manojkr61mu/shubh-vichar/main/videos/DATE.mp4 answers 200.
 5. **Post, in two steps** (the Zapier "Publish Video" action times out, do not use it):
    - POST `/17841405915036511/media` with JSON body `media_type` REELS, `video_url`, `caption`,

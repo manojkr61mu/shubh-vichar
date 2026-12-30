@@ -78,3 +78,13 @@ function sagar(t,p,L){sky(['#1a1f4a','#2f5a94','#1a6aa8'],['#5a3f78','#8a7fae','
  let bx=mix(170,900,p),by=1560+7*Math.sin(t*1.1),r=.035*Math.sin(t*1.1+.8);x.save();x.translate(bx,by);x.rotate(r);x.scale(1.25,1.25);x.fillStyle='#5b3524';x.fillRect(-4,-205,8,190);x.fillStyle=rgb(K(['#e8b8a0','#fff0dc','#ffffff'],L));x.beginPath();x.moveTo(8,-200);x.quadraticCurveTo(118,-120,104,-34);x.lineTo(8,-34);x.fill();x.fillStyle=rgb(K(['#c9604e','#f0804c','#f28a3c'],L));x.beginPath();x.moveTo(-8,-186);x.quadraticCurveTo(-78,-100,-74,-34);x.lineTo(-8,-34);x.fill();x.fillStyle='#7a4630';x.beginPath();x.moveTo(-112,-22);x.lineTo(124,-22);x.quadraticCurveTo(92,32,48,34);x.lineTo(-52,34);x.quadraticCurveTo(-96,28,-112,-22);x.fill();x.fillStyle='#f2d7a8';x.fillRect(-109,-22,230,9);x.restore();
  wave(1590,13,95,1.1,rgb(K(['#2b2a5c','#2d5c8c','#1a7ba2'],L)));wave(1700,18,130,-.9,rgb(K(['#20224f','#224f80','#136b95'],L)));wave(1815,22,170,1,rgb(K(['#161a42','#1a3f6e','#0d5882'],L)))}
 const SCENES=[null,sarson,pahad,diyas,barsaat,ped,sagar];
+
+// fireworks: two at the start, then a finale from the last screen on
+function patakhe(t){const z=S[S.length-1].a,B=[[.9,190,300,0],[2.3,890,250,1],[z+.15,215,330,2],[z+.5,880,280,0],[z+1,520,215,3],[z+1.5,150,960,1],[z+1.9,930,930,2],[z+2.4,330,250,4],[z+2.9,800,330,3]],C=['255,196,92','255,120,140','130,205,255','255,240,200','170,235,150'];
+ x.save();x.globalCompositeOperation='lighter';x.lineCap='round';
+ B.forEach(([b,cx,cy,k],q)=>{const a=t-b;if(a>-.7&&a<0){const u=-a/.7;x.strokeStyle=`rgba(255,220,160,${.7*(1-u*.5)})`;x.lineWidth=4;x.beginPath();x.moveTo(cx,Math.min(1300,cy+u*u*900+56));x.lineTo(cx,Math.min(1300,cy+u*u*900));x.stroke()}
+  if(a<0||a>2.3)return;const f=Math.pow(1-a/2.3,1.5);glow(cx,cy,300,C[k].split(',').map(Number),.42*Math.exp(-a*3.5));
+  for(let i=0;i<84;i++){const g=i*2.39996,r=(i%3==0?130:i%3==1?215:270)*(1+.1*Math.sin(i*7.3+q)),e=v=>1-Math.exp(-2.6*v),a2=Math.max(0,a-.26);
+   const P=v=>[cx+Math.cos(g)*r*e(v),cy+Math.sin(g)*r*e(v)+46*v*v],[x1,y1]=P(a),[x2,y2]=P(a2),tw=a>1?.55+.45*Math.sin(t*22+i*3):1;
+   x.strokeStyle=`rgba(${i%7==0?'255,255,255':C[k]},${f*tw})`;x.lineWidth=2.5+4.5*f;x.beginPath();x.moveTo(x2,y2);x.lineTo(x1,y1);x.stroke()}
+  glow(cx,1500,260,C[k].split(',').map(Number),.2*Math.exp(-a*2.2))});x.restore()}
