@@ -31,8 +31,16 @@ Instagram account id: 17841405915036511 (API base https://graph.facebook.com).
    - Repeat the check of step 1, then POST `/17841405915036511/media_publish` with
      `{"creation_id":"CONTAINER"}` ONCE. If that call errors or times out, do step 1 before
      anything else; never publish a second time blindly.
-6. **Verify** with step 1 and report the permalink in one short Hinglish message.
+6. **Facebook Page too** (owner asked for this on 30 Dec 2026). Page "Aaj Ke Shubh Vichar", id 1474073422465192.
+   - First look at the Page's latest posts (Zapier, Facebook Pages, "New Post by You", key `post_by_you`,
+     param `page`). If a post with today's caption is already there, skip this step.
+   - Then once: Facebook Pages "Create Page Video" (key `page_video`) with `page`, `source` = the same video URL,
+     `title` = "आज के शुभ विचार", `description` = the same caption. If it errors or times out, wait 3 minutes
+     and look at the latest posts before trying again, and try at most twice.
+   - A Facebook failure never changes or repeats the Instagram Reel, and an Instagram failure does not stop
+     Facebook. Report each one separately. Step 1's stop applies to Instagram only: still check Facebook.
+7. **Verify** with step 1 and report the permalink in one short Hinglish message.
 
 If something is missing (Zapier, GitHub access, an expired Facebook login), post nothing and say
-plainly in Hinglish what the owner must do. Never post anything other than this one Reel, and never
+plainly in Hinglish what the owner must do. Never post anything other than this one video (once on Instagram, once on the Page), and never
 change, delete or comment on other posts.
