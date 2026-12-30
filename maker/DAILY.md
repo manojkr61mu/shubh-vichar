@@ -39,8 +39,18 @@ Instagram account id: 17841405915036511 (API base https://graph.facebook.com).
      and look at the latest posts before trying again, and try at most twice.
    - A Facebook failure never changes or repeats the Instagram Reel, and an Instagram failure does not stop
      Facebook. Report each one separately. Step 1's stop applies to Instagram only: still check Facebook.
-7. **Verify** with step 1 and report the permalink in one short Hinglish message.
+7. **YouTube too** (owner asked for this on 30 Dec 2026). Channel "Aaj Ke Shubh Vichar" @aajkeshubhvichar61, uploads playlist UUM7cQuuz5YKsBGDTKT7D5fQ.
+   - First list the newest uploads (Zapier, YouTube, "Make API GET Request", key `_zap_raw_request`):
+     GET https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,status&playlistId=UUM7cQuuz5YKsBGDTKT7D5fQ&maxResults=5
+     If today's video is there, skip this step.
+   - Then once: YouTube "Upload Video" (key `upload_video`): `video` = the same video URL,
+     `title` = "<best line of the caption, no emoji> | आज के शुभ विचार" (at most 100 characters, no < or >),
+     `description` = the same caption plus a last line "#Shorts", `privacy_status` public,
+     `made_for_kids` false, `category_id` 22, `default_language` hi, `default_audio_language` hi.
+     If it errors or times out, wait 3 minutes and list the uploads before trying again; at most two tries.
+   - Same rule as for Facebook: each place is independent and is reported separately.
+8. **Verify** with step 1 and report the permalink in one short Hinglish message.
 
 If something is missing (Zapier, GitHub access, an expired Facebook login), post nothing and say
-plainly in Hinglish what the owner must do. Never post anything other than this one video (once on Instagram, once on the Page), and never
+plainly in Hinglish what the owner must do. Never post anything other than this one video (once on Instagram, once on the Page, once on YouTube), and never
 change, delete or comment on other posts.
