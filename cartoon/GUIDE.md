@@ -1,6 +1,7 @@
-# गोलू — daily 3D comedy cartoon
+# गोलू — 3D comedy cartoon (Mon, Wed, Fri)
 
-Owner (Manoj) asked on 31 Dec 2026: a new 1-2 minute 3D Hindi comedy episode every day, posted automatically on
+Owner (Manoj) asked on 31 Dec 2026 for a new 1-2 minute 3D Hindi comedy episode, and the same evening agreed to 3 a week
+(Monday, Wednesday, Friday) so that each story is different and better. Posted automatically on
 Instagram `manojkr61mu` and YouTube @aajkeshubhvichar61, and a message to him at about 5 pm IST.
 Not on Facebook. This is separate from the "Aaj Ke Shubh Vichar" video: never touch that one (`maker/`, `days/`, `videos/`).
 DATE = `TZ=Asia/Kolkata date +%F`. All commands run in `cartoon/`.
