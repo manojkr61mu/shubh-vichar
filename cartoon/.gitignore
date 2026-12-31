@@ -1,0 +1,12 @@
+node_modules/
+voices/
+package*.json
+*.mp4
+*.wav
+*.jpg
+ep.js
+b.js
+tl.json
+l.txt
+__pycache__/
+*.log
