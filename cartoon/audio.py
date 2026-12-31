@@ -14,11 +14,20 @@ def say(who,txt):
     return y/np.sqrt(np.mean(y[abs(y)>.02]**2))*.15
 # (who, caption, spoken or None, gap before)
 EPF=open(f"episodes/ep{int(sys.argv[1]):02d}.py").read(); exec(EPF)
+# owner's own recordings of Golu: voice/epNN/hero_1.wav, hero_2.wav ... in the order of the "hero" lines
+import os
+HN=0
+def own(who,check=0):
+    f=f"voice/ep{int(sys.argv[1]):02d}/hero_{HN+1}.wav"
+    if check: return os.path.exists(f)
+    subprocess.run(["ffmpeg","-v","error","-y","-i",f,"-ac","1","-ar",str(SR),"-af","highpass=f=80,afftdn=nf=-28","/tmp/o.wav"],check=True)
+    y,_=sf.read("/tmp/o.wav"); y=y/abs(y).max(); n=np.where(abs(y)>.04)[0]; y=y[max(0,n[0]-1500):n[-1]+3000]
+    return y/np.sqrt(np.mean(y[abs(y)>.05]**2))*.15
 t=0;scenes=[];lines=[];clips=[]
 for sid,ls,tail in S:
     st=t
     for who,cap,sp,gap in ls:
-        t+=gap; y=say(who,sp or cap); d=len(y)/SR
+        t+=gap; y=own(who) if who=="hero" and own(who,1) else say(who,sp or cap); d=len(y)/SR; HN+=who=="hero"
         n=int(d*30)+1; e=[float(np.sqrt(np.mean(y[int(i/30*SR):int((i+1)/30*SR)]**2)) if int(i/30*SR)<len(y) else 0) for i in range(n)]
         e=np.nan_to_num(np.array(e)); e=np.clip(e/.2,0,1)
         lines.append(dict(scene=sid,who=who,cap=cap,start=t,end=t+d,env=[round(float(v),2) for v in e])); clips.append((t,y)); t+=d

@@ -13,6 +13,9 @@ If `episodes/epNN.js` and `.py` for N already exist, use them.
 
 ## 2. Write the episode (55-80 seconds)
 Read ALL of `engine_a.js`, `episodes/ep01.py`, `episodes/ep01.js` and the newest episode first.
+- If `episodes/epNN_script.md` exists, use exactly its lines in its order (the owner has them for recording); you add staging only.
+- Owner's own voice: if `voice/epNN/hero_K.wav` files exist, `audio.py` uses them for the K-th `hero` line by itself. Never remake,
+  reorder or drop those lines. Lines without a file get the computer voice.
 - Idea: next unused one from `ideas.md`, or a new one of the same kind (add it there). Never repeat a joke or an ending.
 - Story: a hook in the first 2 seconds, one clear problem, 3-4 turns each funnier than the last, a twist or callback at the end.
   Short spoken lines (3-9 words), everyday Hindi, 16-24 lines. A household thing usually comes alive and talks.
